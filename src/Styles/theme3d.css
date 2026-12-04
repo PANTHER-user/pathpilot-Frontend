@@ -1,0 +1,190 @@
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  color: #0f172a;
+  background:
+    radial-gradient(
+      60rem 30rem at 100% -10%,
+      rgba(99, 102, 241, 0.14),
+      transparent 60%
+    ),
+    radial-gradient(
+      50rem 25rem at -10% 110%,
+      rgba(6, 182, 212, 0.1),
+      transparent 60%
+    ),
+    #f6f7fb;
+  background-attachment: fixed;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.navbar-brand {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.text-muted {
+  color: #64748b !important;
+}
+
+::selection {
+  background: #c7d2fe;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #a5b4fc transparent;
+}
+
+/* Cards fade up when a page opens (backwards = no clash with hover effects) */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.card {
+  animation: fadeUp 0.45s ease backwards;
+}
+.row > :nth-child(2) .card {
+  animation-delay: 0.05s;
+}
+.row > :nth-child(3) .card {
+  animation-delay: 0.1s;
+}
+.row > :nth-child(4) .card {
+  animation-delay: 0.15s;
+}
+.row > :nth-child(5) .card {
+  animation-delay: 0.2s;
+}
+.row > :nth-child(6) .card {
+  animation-delay: 0.25s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+}
+
+/* ---------- Cards: raised with soft depth ---------- */
+.card {
+  border: 0;
+  border-radius: 1rem;
+  box-shadow:
+    0 10px 25px rgba(30, 41, 59, 0.1),
+    0 2px 4px rgba(30, 41, 59, 0.06);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Only lift on devices that really have a mouse (not on phones) */
+@media (hover: hover) {
+  a.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 40px rgba(30, 41, 59, 0.18);
+  }
+}
+
+/* ---------- Buttons: 3D push-down ---------- */
+.btn {
+  border-radius: 0.7rem;
+  font-weight: 600;
+  transition:
+    transform 0.1s ease,
+    box-shadow 0.1s ease,
+    filter 0.15s ease;
+}
+
+.btn-primary {
+  --bs-btn-bg: #4f46e5;
+  --bs-btn-border-color: #4f46e5;
+  --bs-btn-hover-bg: #4338ca;
+  --bs-btn-hover-border-color: #4338ca;
+  --bs-btn-active-bg: #3730a3;
+  --bs-btn-active-border-color: #3730a3;
+  --bs-btn-disabled-bg: #818cf8;
+  --bs-btn-disabled-border-color: #818cf8;
+  box-shadow:
+    0 4px 0 #3730a3,
+    0 8px 14px rgba(55, 48, 163, 0.3);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #3730a3;
+}
+
+.btn-primary:disabled {
+  box-shadow: none;
+}
+
+.btn-success {
+  box-shadow:
+    0 4px 0 #146c43,
+    0 8px 14px rgba(20, 108, 67, 0.25);
+}
+.btn-success:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #146c43;
+}
+
+/* ---------- Inputs ---------- */
+.form-control,
+.form-select {
+  border-radius: 0.6rem;
+  border-color: #cbd5e1;
+  box-shadow: inset 0 2px 3px rgba(15, 23, 42, 0.05);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.25);
+}
+
+/* ---------- Small things ---------- */
+.alert {
+  border: 0;
+  border-radius: 0.8rem;
+  box-shadow: 0 4px 10px rgba(30, 41, 59, 0.08);
+}
+
+.badge {
+  border-radius: 0.5rem;
+  padding: 0.4em 0.65em;
+}
+
+.list-group-item {
+  background: transparent;
+}
+
+/* ---------- Respect "reduce motion" ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .btn {
+    transition: none;
+  }
+}

@@ -1,0 +1,147 @@
+.space-wrap {
+  position: relative;
+  min-height: 100%;
+  background: #070b18; /* base colour; the gradient now sits in the fixed nebula */
+}
+
+.space-content {
+  position: relative;
+  z-index: 2;
+}
+
+.space-canvas,
+.nebula {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.space-canvas {
+  z-index: 1;
+}
+
+/* slow glowing clouds of gold and blue */
+.nebula {
+  inset: -15%;
+  width: 130%;
+  height: 130%;
+  z-index: 0;
+  background:
+    radial-gradient(
+      40rem 30rem at 20% 25%,
+      rgba(201, 162, 77, 0.16),
+      transparent 60%
+    ),
+    radial-gradient(
+      45rem 35rem at 80% 65%,
+      rgba(80, 100, 220, 0.2),
+      transparent 60%
+    ),
+    radial-gradient(
+      30rem 25rem at 60% 10%,
+      rgba(201, 162, 77, 0.1),
+      transparent 60%
+    ),
+        radial-gradient(
+      30rem 25rem at 60% 10%,
+      rgba(201, 162, 77, 0.1),
+      transparent 60%
+    ),
+    linear-gradient(180deg, #070b18 0%, #0f1730 50%, #1b2750 100%);
+  animation: nebulaDrift 40s ease-in-out infinite alternate;
+  
+}
+
+@keyframes nebulaDrift {
+  to {
+    transform: translate3d(3%, -2%, 0) scale(1.08) rotate(2deg);
+  }
+}
+
+/* glowing gold planet */
+.planet {
+  position: fixed;
+  z-index: 1;
+  top: 5rem;
+  right: 6%;
+  width: 9rem;
+  height: 9rem;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 30% 30%,
+    #f3dfa8,
+    #c9a24d 45%,
+    #5b4513 100%
+  );
+  box-shadow:
+    0 0 60px rgba(201, 162, 77, 0.45),
+    inset -14px -10px 30px rgba(0, 0, 0, 0.45);
+  animation: planetFloat 9s ease-in-out infinite;
+}
+.planet::after {
+  content: "";
+  position: absolute;
+  left: -35%;
+  right: -35%;
+  top: 42%;
+  height: 16%;
+  border: 3px solid rgba(232, 211, 162, 0.55);
+  border-radius: 50%;
+  transform: rotate(-18deg);
+}
+/* keep the public top bar above the fixed space layers */
+.navbar {
+  position: relative;
+  z-index: 1030;
+}
+.navbar.sticky-top,
+.navbar.fixed-top {
+  position: sticky;
+  top: 0;
+}
+
+@keyframes planetFloat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -14px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .planet {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nebula,
+  .planet {
+    animation: none;
+  }
+}
+
+/* ---------- Landing content styled for the dark space ---------- */
+.space-wrap .hero3d {
+  background: transparent;
+}
+
+.space-wrap .space-title {
+  color: #faf7f0;
+}
+
+/* glass cards that match the space */
+.space-wrap .card {
+  color: #faf7f0;
+  background: rgba(17, 26, 53, 0.55);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(201, 162, 77, 0.3);
+}
+.space-wrap .card .text-muted {
+  color: rgba(250, 247, 240, 0.7) !important;
+}

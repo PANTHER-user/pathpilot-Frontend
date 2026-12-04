@@ -1,0 +1,30 @@
+.tool-banner {
+  height: 8.5rem;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: calc(1rem - 1px) calc(1rem - 1px) 0 0;
+  background:
+    radial-gradient(14rem 8rem at 80% 0%, rgba(201, 162, 77, 0.35), transparent 60%),
+    linear-gradient(135deg, #070b18, #1b2750);
+}
+
+.tool-art {
+  width: 88%;
+  height: 100%;
+  transition: transform 0.35s ease;
+}
+
+a.card:hover .tool-art {
+  transform: scale(1.07) translateY(-3px);
+}
+
+.tool-title i {
+  color: #b8903a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tool-art {
+    transition: none;
+  }
+}

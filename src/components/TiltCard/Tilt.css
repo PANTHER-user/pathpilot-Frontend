@@ -1,0 +1,26 @@
+.tilt {
+  height: 100%;
+  border-radius: 1rem;
+  transition: transform 0.15s ease-out;
+  will-change: transform;
+}
+
+.icon3d {
+  width: 3.2rem;
+  height: 3.2rem;
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+  border-radius: 0.9rem;
+  background: linear-gradient(145deg, #6366f1, #3b82f6);
+  box-shadow:
+    0 6px 0 #3730a3,
+    0 12px 20px rgba(0, 0, 0, 0.2);
+  margin-bottom: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt {
+    transition: none;
+  }
+}

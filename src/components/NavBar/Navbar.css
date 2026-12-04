@@ -1,0 +1,46 @@
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  padding: 0.5rem 0;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(99, 102, 241, 0.15);
+}
+
+.user-toggle {
+  display: flex;
+  align-items: center;
+  padding: 0.25rem 0.6rem 0.25rem 0.3rem;
+  border: 0;
+  border-radius: 2rem;
+  background: rgba(99, 102, 241, 0.1);
+  font-weight: 600;
+}
+.user-toggle:hover,
+.user-toggle:focus,
+.user-toggle.show {
+  background: rgba(99, 102, 241, 0.2);
+}
+
+.user-avatar {
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 800;
+  background: linear-gradient(145deg, #f59e0b, #ef4444);
+}
+
+.top-bar .dropdown-menu {
+  border: 0;
+  border-radius: 0.9rem;
+  padding: 0.4rem;
+  box-shadow: 0 16px 35px rgba(30, 41, 59, 0.2);
+}
+.top-bar .dropdown-item {
+  border-radius: 0.6rem;
+  padding: 0.5rem 0.75rem;
+}

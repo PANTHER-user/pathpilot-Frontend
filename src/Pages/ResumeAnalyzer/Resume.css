@@ -1,0 +1,95 @@
+.page-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.page-head .icon3d {
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+.page-head h3,
+.page-head p {
+  margin: 0;
+}
+
+.dropzone {
+  border: 2px dashed rgba(201, 162, 77, 0.6);
+  border-radius: 1rem;
+  padding: 2rem 1rem;
+  text-align: center;
+  background: rgba(201, 162, 77, 0.06);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, border-color 0.2s;
+}
+.dropzone:hover,
+.dropzone.drag {
+  background: rgba(201, 162, 77, 0.16);
+  border-color: #c9a24d;
+  transform: translateY(-2px);
+}
+.dropzone > i {
+  font-size: 2.6rem;
+  color: #b8903a;
+}
+
+.block-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+.block-title i {
+  color: #b8903a;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border-radius: 2rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.chip-tech {
+  background: #111a35;
+  color: #e8d3a2;
+}
+.chip-soft {
+  background: rgba(201, 162, 77, 0.18);
+  color: #6b5116;
+}
+.chip-have {
+  background: #e7f6ec;
+  color: #146c43;
+  border: 1px solid #b7e1c7;
+}
+.chip-miss {
+  background: #fdecec;
+  color: #b02a37;
+  border: 1px solid #f3c0c5;
+}
+
+.file-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 100%;
+  padding: 0.35rem 0.85rem;
+  border-radius: 2rem;
+  background: rgba(17, 26, 53, 0.06);
+  font-weight: 600;
+}
+
+.ai-text {
+  white-space: pre-wrap;
+  line-height: 1.7;
+}
+
+.info-list {
+  padding-left: 1.1rem;
+  margin-bottom: 0;
+}
+.info-list li {
+  margin-bottom: 0.4rem;
+}
